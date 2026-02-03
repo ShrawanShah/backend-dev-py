@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Your URLs</h3>
+
+<a href="{% url 'create_url' %}" class="btn btn-success mb-3">+ New URL</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Short URL</th>
+        <th>Original URL</th>
+        <th>Clicks</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for url in urls %}
+    <tr>
+        <td>
+            <a href="/{{ url.short_code }}/" target="_blank">
+                {{ request.get_host }}/{{ url.short_code }}
+            </a>
+        </td>
+        <td>{{ url.original_url }}</td>
+        <td>{{ url.click_count }}</td>
+        <td>
+            <a href="{% url 'delete_url' url.id %}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
